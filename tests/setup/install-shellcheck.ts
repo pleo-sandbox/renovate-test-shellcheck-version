@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, chmodSync } from 'fs';
 import { platform, arch } from 'os';
 import { join } from 'path';
 
-const SHELLCHECK_VERSION = 'v0.10.0';
+const SHELLCHECK_VERSION = 'v0.11.0';
 
 function getPlatformInfo(): { platformName: string; archName: string } {
   const osPlatform = platform();
