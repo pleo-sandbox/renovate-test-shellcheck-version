@@ -1,20 +1,20 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>pleo-io/renovate-config:default.json5"
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'github>pleo-io/renovate-config:default.json5',
   ],
-  "customManagers": [
+  customManagers: [
     {
-      "description": "Updates shellcheck version in test setup files",
-      "customType": "regex",
-      "fileMatch": [
-        "^tests/setup/install-shellcheck\\.ts$"
+      description: 'Updates shellcheck version in test setup files',
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^tests/setup/install-shellcheck\\.ts$/',
       ],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "koalaman/shellcheck",
-      "matchStrings": [
-        "const SHELLCHECK_VERSION = '(?<currentValue>v[^']+)';"
-      ]
-    }
-  ]
+      datasourceTemplate: 'github-releases',
+      depNameTemplate: 'koalaman/shellcheck',
+      matchStrings: [
+        "const SHELLCHECK_VERSION = '(?<currentValue>v[^']+)';",
+      ],
+    },
+  ],
 }
